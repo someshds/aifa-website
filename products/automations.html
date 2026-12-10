@@ -237,6 +237,77 @@ footer a{color:var(--primary-light);text-decoration:none}
     <p>Each workflow can fire any combination of <strong>emails, SMS, WhatsApp messages, internal team notifications, calendar bookings, tags, pipeline movements, task assignments, payment requests</strong>, or external API calls. Branch logic lets the workflow take different paths depending on what the contact does &mdash; replied, clicked, booked, ignored.</p>
     <p>Crucially, you don&rsquo;t need to be a developer. We build the workflow with you in plain English, then you can clone it, tweak it, and stack new variations whenever a new pattern emerges in your business.</p>
   </div>
+
+  <!-- ── SVG DIAGRAM: Trigger → condition → branch workflow ── -->
+  <div style="margin:2rem 0 0" aria-label="Automation workflow showing trigger, condition check, and branching paths">
+    <svg viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="auto-title" style="width:100%;height:auto;display:block">
+      <title id="auto-title">Automation workflow — trigger, condition, and branching paths</title>
+      <defs>
+        <linearGradient id="autoPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+        <linearGradient id="autoPipeYes" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+        <linearGradient id="autoPipeNo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+        <linearGradient id="autoNode" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a2e"/><stop offset="1" stop-color="#0f0f1a"/></linearGradient>
+        <filter id="autoGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <text x="40" y="30" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#a78bfa">BUILT IN PLAIN ENGLISH · BRANCHES ON REAL BEHAVIOUR</text>
+      <text x="1160" y="30" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="end">Clone · tweak · stack</text>
+
+      <g font-family="Inter,system-ui,sans-serif">
+        <!-- Trigger -->
+        <circle cx="120" cy="170" r="42" fill="url(#autoNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="120" y="167" font-size="22" text-anchor="middle">⚡</text>
+        <text x="120" y="195" font-size="10" font-weight="700" fill="#a78bfa" text-anchor="middle">TRIGGER</text>
+        <text x="120" y="240" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Quote sent</text>
+        <text x="120" y="256" font-size="10" fill="#b0bec5" text-anchor="middle">Pipeline moved</text>
+
+        <!-- Pipe to delay -->
+        <line x1="165" y1="170" x2="245" y2="170" stroke="url(#autoPipe)" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+
+        <!-- Delay node -->
+        <rect x="245" y="145" width="100" height="50" rx="10" fill="url(#autoNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="295" y="172" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">⏳ Wait 7 days</text>
+        <text x="295" y="212" font-size="10" fill="#b0bec5" text-anchor="middle">Delay step</text>
+
+        <!-- Pipe to condition diamond -->
+        <line x1="345" y1="170" x2="455" y2="170" stroke="url(#autoPipe)" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+
+        <!-- Condition diamond -->
+        <polygon points="560,120 640,170 560,220 480,170" fill="url(#autoNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="560" y="167" font-size="12" font-weight="700" fill="#a78bfa" text-anchor="middle">Replied?</text>
+        <text x="560" y="183" font-size="10" fill="#b0bec5" text-anchor="middle">IF / ELSE</text>
+        <text x="560" y="250" font-size="10" font-weight="700" fill="#f1f5f9" text-anchor="middle">Condition check</text>
+
+        <!-- YES branch (up) -->
+        <path d="M 640 170 Q 720 170 720 100 L 820 100" stroke="url(#autoPipeYes)" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <text x="680" y="90" font-size="11" font-weight="800" fill="#10b981">YES</text>
+
+        <rect x="820" y="75" width="190" height="50" rx="10" fill="url(#autoNode)" stroke="#10b981" stroke-width="1.5"/>
+        <text x="915" y="98" font-size="13" font-weight="700" fill="#f1f5f9" text-anchor="middle">🏷️ Tag · 📋 Move stage</text>
+        <text x="915" y="115" font-size="10" fill="#10b981" text-anchor="middle">Assign to human for close</text>
+
+        <!-- NO branch (down) -->
+        <path d="M 640 170 Q 720 170 720 240 L 820 240" stroke="url(#autoPipeNo)" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <text x="680" y="260" font-size="11" font-weight="800" fill="#f59e0b">NO</text>
+
+        <rect x="820" y="215" width="190" height="50" rx="10" fill="url(#autoNode)" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="915" y="238" font-size="13" font-weight="700" fill="#f1f5f9" text-anchor="middle">✉️ Email + 📱 SMS</text>
+        <text x="915" y="255" font-size="10" fill="#f59e0b" text-anchor="middle">Soft nudge sequence</text>
+
+        <!-- Final merge outcome -->
+        <rect x="1050" y="145" width="120" height="50" rx="10" fill="rgba(124,58,237,.15)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="1110" y="168" font-size="12" font-weight="800" fill="#a78bfa" text-anchor="middle">📊 LOGGED</text>
+        <text x="1110" y="184" font-size="10" fill="#c4b5fd" text-anchor="middle">to CRM timeline</text>
+        <!-- Converge lines -->
+        <line x1="1010" y1="100" x2="1050" y2="155" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.5"/>
+        <line x1="1010" y1="240" x2="1050" y2="185" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.5"/>
+      </g>
+
+      <!-- Bottom caption -->
+      <line x1="60" y1="300" x2="1140" y2="300" stroke="url(#autoPipe)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4"/>
+      <text x="600" y="325" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#c4b5fd" text-anchor="middle" letter-spacing="1">↑ Any trigger · any condition · email · SMS · WhatsApp · Slack · tasks · API</text>
+    </svg>
+  </div>
 </div>
 
 <div class="section">

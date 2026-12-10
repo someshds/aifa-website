@@ -472,6 +472,54 @@ footer a{color:var(--primary-light);text-decoration:none}
     <p>Every page is built mobile-first, loads fast, captures into your CRM, and supports proper tracking (UTM, GA4, Meta Pixel, GTM &mdash; all wired up). <strong>Unlimited pages, unlimited funnels, unlimited domains</strong> &mdash; build a separate funnel for every offer, every audience, every channel.</p>
     <p>And critically: built-in A/B testing. Split-test headlines, hero images, CTAs, prices, and whole sections. The platform watches conversions and shows you which variant wins, with real statistical significance &mdash; not just &ldquo;more clicks on the green button.&rdquo;</p>
   </div>
+
+  <!-- ── SVG DIAGRAM: Conversion funnel ── -->
+  <div style="margin:2rem 0 0" aria-label="Conversion funnel from visitors to booked calls">
+    <svg viewBox="0 0 1200 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fun-title" style="width:100%;height:auto;display:block">
+      <title id="fun-title">Conversion funnel — 1,000 visitors narrowed to real booked calls at every stage</title>
+      <defs>
+        <linearGradient id="funL1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.9"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0.9"/></linearGradient>
+        <linearGradient id="funL2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.85"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0.85"/></linearGradient>
+        <linearGradient id="funL3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.8"/><stop offset="1" stop-color="#8b9bf5" stop-opacity="0.8"/></linearGradient>
+        <linearGradient id="funL4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eaedc" stop-opacity="0.85"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0.85"/></linearGradient>
+        <linearGradient id="funL5" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.95"/><stop offset="1" stop-color="#10b981" stop-opacity="1"/></linearGradient>
+        <filter id="funGlow"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+
+      <text x="40" y="30" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#a78bfa">CONVERSION FUNNEL · TRACKED AT EVERY STAGE</text>
+      <text x="1160" y="30" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="end">A/B tested · stat-significant</text>
+
+      <!-- Funnel narrowing shape (5 trapezoid bars shrinking) -->
+      <!-- Stage 1 widest at top -->
+      <g font-family="Inter,system-ui,sans-serif">
+        <!-- Visitors -->
+        <path d="M 150 60 L 1050 60 L 980 100 L 220 100 Z" fill="url(#funL1)"/>
+        <text x="600" y="87" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">Visitors · 1,000</text>
+        <text x="1090" y="85" font-size="11" fill="#a78bfa">Ad · organic · referral</text>
+        <!-- Landing page engaged -->
+        <path d="M 230 115 L 970 115 L 900 155 L 300 155 Z" fill="url(#funL2)"/>
+        <text x="600" y="142" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">Engaged on landing page · 400</text>
+        <text x="1010" y="140" font-size="11" fill="#a78bfa">40%</text>
+        <!-- Form filled -->
+        <path d="M 310 170 L 890 170 L 820 210 L 380 210 Z" fill="url(#funL3)"/>
+        <text x="600" y="197" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">Opted in · 120</text>
+        <text x="930" y="195" font-size="11" fill="#a78bfa">12% · ~30% of engaged</text>
+        <!-- Qualified -->
+        <path d="M 390 225 L 810 225 L 740 265 L 460 265 Z" fill="url(#funL4)"/>
+        <text x="600" y="252" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">Qualified · 48</text>
+        <text x="850" y="250" font-size="11" fill="#22d3ee">4.8% · 40% of opt-ins</text>
+        <!-- Booked -->
+        <path d="M 470 280 L 730 280 L 670 325 L 530 325 Z" fill="url(#funL5)" filter="url(#funGlow)" opacity="0.6"/>
+        <path d="M 470 280 L 730 280 L 670 325 L 530 325 Z" fill="url(#funL5)"/>
+        <text x="600" y="310" font-size="15" font-weight="900" fill="#0f0f1a" text-anchor="middle">Booked · 15</text>
+        <text x="770" y="305" font-size="11" font-weight="700" fill="#10b981">1.5% overall · 31% of qualified</text>
+      </g>
+
+      <!-- Bottom caption -->
+      <line x1="60" y1="350" x2="1140" y2="350" stroke="url(#funL2)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4"/>
+      <text x="600" y="372" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#c4b5fd" text-anchor="middle" letter-spacing="1">↑ Illustrative funnel · real numbers depend on offer, traffic quality, and page copy</text>
+    </svg>
+  </div>
 </div>
 
 </main>

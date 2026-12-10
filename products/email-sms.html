@@ -200,6 +200,73 @@ footer a{color:var(--primary-light);text-decoration:none}
     <p>Segmentation is built-in: send to everyone who booked in the last 90 days, or everyone within a postcode radius, or everyone who hasn't engaged in 6 months. Smart lists update automatically based on contact behaviour &mdash; no manual list rebuilding before every send.</p>
     <p>And we build you the <strong>5 core campaigns every service business should have</strong>: a welcome sequence, a quote follow-up, a review request flow, a re-engagement campaign, and a seasonal recurring revenue play. Done once, running forever.</p>
   </div>
+
+  <!-- ── SVG DIAGRAM: 14-day customer journey (email + SMS ladder) ── -->
+  <div style="margin:2rem 0 0" aria-label="A 14-day email and SMS customer journey, with each touchpoint timed and channel-labeled">
+    <svg viewBox="0 0 1200 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esms-title" style="width:100%;height:auto;display:block">
+      <title id="esms-title">Email and SMS journey — one trigger, five timed touchpoints over 14 days</title>
+      <defs>
+        <linearGradient id="esmsPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+        <linearGradient id="esmsNode" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a2e"/><stop offset="1" stop-color="#0f0f1a"/></linearGradient>
+        <filter id="esmsGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- Header labels -->
+      <text x="40" y="35" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#a78bfa">ONE TRIGGER · FIVE TIMED TOUCHPOINTS · 14 DAYS</text>
+      <text x="1160" y="35" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="end">Done once · runs forever</text>
+
+      <!-- Flowing pipe -->
+      <rect x="60" y="115" width="1080" height="14" rx="7" fill="url(#esmsPipe)" opacity="0.3"/>
+      <rect x="60" y="118" width="1080" height="8" rx="4" fill="url(#esmsPipe)" filter="url(#esmsGlow)"/>
+
+      <!-- 6 stages: Trigger → Welcome (D0) → SMS reminder (D2) → Value email (D5) → SMS nudge (D10) → Reactivation (D14) -->
+      <g font-family="Inter,system-ui,sans-serif">
+        <!-- Trigger -->
+        <circle cx="115" cy="122" r="32" fill="url(#esmsNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="115" y="128" font-size="18" text-anchor="middle">⚡</text>
+        <text x="115" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Trigger</text>
+        <text x="115" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Form · tag · booking</text>
+        <!-- Welcome -->
+        <circle cx="300" cy="122" r="28" fill="url(#esmsNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="300" y="128" font-size="16" text-anchor="middle">✉️</text>
+        <text x="300" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Welcome email</text>
+        <text x="300" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Day 0 · &lt;60s</text>
+        <text x="300" y="80" font-size="10" font-weight="700" fill="#a78bfa" text-anchor="middle">EMAIL</text>
+        <!-- SMS reminder -->
+        <circle cx="470" cy="122" r="28" fill="url(#esmsNode)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="470" y="128" font-size="16" text-anchor="middle">📱</text>
+        <text x="470" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">SMS nudge</text>
+        <text x="470" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Day 2</text>
+        <text x="470" y="80" font-size="10" font-weight="700" fill="#22d3ee" text-anchor="middle">SMS</text>
+        <!-- Value email -->
+        <circle cx="640" cy="122" r="28" fill="url(#esmsNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="640" y="128" font-size="16" text-anchor="middle">✉️</text>
+        <text x="640" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Value email</text>
+        <text x="640" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Day 5</text>
+        <text x="640" y="80" font-size="10" font-weight="700" fill="#a78bfa" text-anchor="middle">EMAIL</text>
+        <!-- SMS nudge 2 -->
+        <circle cx="810" cy="122" r="28" fill="url(#esmsNode)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="810" y="128" font-size="16" text-anchor="middle">📱</text>
+        <text x="810" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">SMS reminder</text>
+        <text x="810" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Day 10</text>
+        <text x="810" y="80" font-size="10" font-weight="700" fill="#22d3ee" text-anchor="middle">SMS</text>
+        <!-- Reactivation -->
+        <circle cx="990" cy="122" r="30" fill="url(#esmsNode)" stroke="#10b981" stroke-width="2"/>
+        <text x="990" y="128" font-size="16" text-anchor="middle">✉️</text>
+        <text x="990" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Reactivation</text>
+        <text x="990" y="192" font-size="10" fill="#10b981" text-anchor="middle">Day 14 · last chance</text>
+        <text x="990" y="80" font-size="10" font-weight="700" fill="#10b981" text-anchor="middle">EMAIL</text>
+        <!-- Outcome: reply / book -->
+        <rect x="1070" y="100" width="100" height="44" rx="10" fill="rgba(16,185,129,.15)" stroke="#10b981" stroke-width="1.5"/>
+        <text x="1120" y="121" font-size="11" font-weight="800" fill="#10b981" text-anchor="middle">REPLY</text>
+        <text x="1120" y="135" font-size="11" font-weight="800" fill="#10b981" text-anchor="middle">OR BOOK</text>
+      </g>
+
+      <!-- Bottom caption -->
+      <line x1="60" y1="225" x2="1140" y2="225" stroke="url(#esmsPipe)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4"/>
+      <text x="600" y="248" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#c4b5fd" text-anchor="middle" letter-spacing="1">↑ Smart lists update themselves · you never rebuild a segment</text>
+    </svg>
+  </div>
 </div>
 
 <div class="section">
