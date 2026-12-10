@@ -256,6 +256,68 @@ footer a{color:var(--primary-light);text-decoration:none}
     <p>Customers see a clean booking page with your branding, pick a real-time available slot, fill in any qualifying questions you need, and (if relevant) pay a deposit. They get an instant confirmation, automatic reminders by SMS and email, and the option to reschedule themselves without picking up the phone.</p>
     <p>On your side, every booking lands in your calendar (Google, Outlook, Apple, whatever) AND in your CRM, with the full booking context &mdash; what they booked, what they answered, what they paid, when they last visited. <strong>One source of truth.</strong></p>
   </div>
+
+  <!-- ── SVG DIAGRAM: Booking flow ── -->
+  <div style="margin:2rem 0 0" aria-label="Booking flow from link click to in-diary, with reminder cadence">
+    <svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cal-title" style="width:100%;height:auto;display:block">
+      <title id="cal-title">Booking flow — one link to in-diary and in-CRM</title>
+      <defs>
+        <linearGradient id="calPipe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+        <linearGradient id="calNode" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1a2e"/><stop offset="1" stop-color="#0f0f1a"/></linearGradient>
+        <filter id="calGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <text x="40" y="35" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#a78bfa">BOOKING FLOW · ONE LINK · TWO SYSTEMS UPDATED</text>
+      <text x="1160" y="35" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="#22d3ee" text-anchor="end">Zero back-and-forth</text>
+
+      <!-- Flowing pipe -->
+      <rect x="60" y="115" width="1080" height="14" rx="7" fill="url(#calPipe)" opacity="0.3"/>
+      <rect x="60" y="118" width="1080" height="8" rx="4" fill="url(#calPipe)" filter="url(#calGlow)"/>
+
+      <!-- 6 stages -->
+      <g font-family="Inter,system-ui,sans-serif">
+        <circle cx="115" cy="122" r="32" fill="url(#calNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="115" y="128" font-size="18" text-anchor="middle">🔗</text>
+        <text x="115" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Click link</text>
+        <text x="115" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Site · social · SMS</text>
+
+        <circle cx="300" cy="122" r="28" fill="url(#calNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="300" y="128" font-size="16" text-anchor="middle">⏱️</text>
+        <text x="300" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Pick a slot</text>
+        <text x="300" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Real-time availability</text>
+
+        <circle cx="475" cy="122" r="28" fill="url(#calNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="475" y="128" font-size="16" text-anchor="middle">📝</text>
+        <text x="475" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Qualify</text>
+        <text x="475" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Your questions</text>
+
+        <circle cx="650" cy="122" r="28" fill="url(#calNode)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="650" y="128" font-size="16" text-anchor="middle">💳</text>
+        <text x="650" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Deposit</text>
+        <text x="650" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Optional</text>
+
+        <circle cx="825" cy="122" r="28" fill="url(#calNode)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="825" y="128" font-size="16" text-anchor="middle">✅</text>
+        <text x="825" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Confirmation</text>
+        <text x="825" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">Instant · SMS + email</text>
+
+        <circle cx="1000" cy="122" r="28" fill="url(#calNode)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="1000" y="128" font-size="16" text-anchor="middle">⏰</text>
+        <text x="1000" y="175" font-size="12" font-weight="700" fill="#f1f5f9" text-anchor="middle">Reminders</text>
+        <text x="1000" y="192" font-size="10" fill="#b0bec5" text-anchor="middle">24h · 1h · auto-reschedule</text>
+
+        <!-- Twin outcome boxes -->
+        <rect x="1070" y="90" width="120" height="30" rx="8" fill="rgba(124,58,237,.15)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="1130" y="110" font-size="10" font-weight="800" fill="#a78bfa" text-anchor="middle">IN CALENDAR</text>
+        <rect x="1070" y="128" width="120" height="30" rx="8" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="1130" y="148" font-size="10" font-weight="800" fill="#22d3ee" text-anchor="middle">IN CRM</text>
+      </g>
+
+      <!-- Bottom caption -->
+      <line x1="60" y1="235" x2="1140" y2="235" stroke="url(#calPipe)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.4"/>
+      <text x="600" y="260" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="600" fill="#c4b5fd" text-anchor="middle" letter-spacing="1">↑ Google · Outlook · Apple · plus the full context attached to the contact</text>
+    </svg>
+  </div>
 </div>
 
 <div class="feature-grid">
