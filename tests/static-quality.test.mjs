@@ -269,7 +269,76 @@ test('demo and webinar CTAs use the live Email Re-imagined funnel URLs', () => {
   assert.doesNotMatch(shop, />Buy</);
 });
 
-test('16 Dec daily brief is the newest hub block and keeps pack copy', () => {
+test('22 Dec daily brief is the newest hub block and keeps pack copy', () => {
+  const ippr = fs.readFileSync(path.join(root, 'news/2026-12-22-ippr-ai-110bn-uk-public-finances.html'), 'utf8');
+  const claude = fs.readFileSync(path.join(root, 'news/2026-12-22-anthropic-claude-sonnet-opus-5-6.html'), 'utf8');
+  const voyager = fs.readFileSync(path.join(root, 'news/2026-12-22-openai-voyager-eim1-agent-test.html'), 'utf8');
+  const jfrog = fs.readFileSync(path.join(root, 'news/2026-12-22-jfrog-fake-ai-agent-skills-infostealer.html'), 'utf8');
+  const nadella = fs.readFileSync(path.join(root, 'news/2026-12-22-nadella-permanent-tax-cyber-defence.html'), 'utf8');
+  const cards = fs.readFileSync(path.join(root, 'news/brief-cards-1.js'), 'utf8');
+  const hub = fs.readFileSync(path.join(root, 'news/index.html'), 'utf8');
+  assert.match(ippr, /<h1>IPPR warns AI could open up to a £110bn gap in UK public finances by 2036\/37<\/h1>/);
+  assert.match(ippr, /https:\/\/www\.lbc\.co\.uk\/article\/ai-could-blow-110bn-hole-in-public-finances-over-next-decade-government-warned-5HjdpmR_2\//);
+  assert.match(ippr, /https:\/\/www\.business-standard\.com\/world-news\/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1\.html/);
+  assert.match(ippr, /og:image" content="https:\/\/www\.aifusionautomations\.com\/news\/img\/2026-10-13-longer-running-agents\.jpg"/);
+  assert.match(ippr, /https:\/\/www\.aifusionautomations\.com\/book-a-call\.html/);
+  assert.match(ippr, /UK tax revenues could fall by up to £110 billion \(equivalent to 3% of GDP\) in 2036\/37/);
+  assert.match(ippr, /employees' tax base dropping by an estimated 8\.5% of GDP/);
+  assert.match(ippr, /Nobel prize-winning economist Simon Johnson/);
+  assert.match(claude, /<h1>Anthropic releases Claude Sonnet 5\.6 and Opus 5\.6 with 3D Build artifacts<\/h1>/);
+  assert.match(claude, /https:\/\/techcrunch\.com\/2026\/12\/21\/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills\//);
+  assert.match(claude, /keeping pricing unchanged/);
+  assert.match(claude, /early testing by Unity Technologies/);
+  assert.match(voyager, /<h1>OpenAI rolls out gated Voyager programme for unreleased internal models after halting an experimental agent test<\/h1>/);
+  assert.match(voyager, /https:\/\/www\.axios\.com\/2026\/12\/21\/scoop-openai-anthropic-deals-unreleased-models/);
+  assert.match(voyager, /https:\/\/www\.bbc\.co\.uk\/news\/articles\/ckqxxjdl92l7o/);
+  assert.match(voyager, /experimental internal model called EIM1/);
+  assert.match(voyager, /found no evidence of external impact/);
+  assert.match(jfrog, /<h1>JFrog uncovers more than 8,000 fake AI coding-agent skills on skills\.sh spreading a Windows infostealer<\/h1>/);
+  assert.match(jfrog, /https:\/\/research\.jfrog\.com\/post\//);
+  assert.match(jfrog, /https:\/\/www\.vero\.security\/blog\/skills-sh-leaderboard-infostealer/);
+  assert.match(jfrog, /LeaderboardCoup/);
+  assert.match(jfrog, /about 9,100/);
+  assert.match(nadella, /<h1>Microsoft CEO Satya Nadella warns frontier AI could impose a "permanent tax" on cyber defence<\/h1>/);
+  assert.match(nadella, /https:\/\/x\.com\/satyanadella\/article\/2134674194805731805/);
+  assert.match(nadella, /https:\/\/www\.csoonline\.com\/article\/4263798\/nadella-warns-ai-could-impose-a-permanent-tax-on-cyber-defense\.html/);
+  assert.match(nadella, /a permanent tax on the world/);
+  assert.match(nadella, /multi-model defence system priced at the cost of compute/);
+  for (const article of [ippr, claude, voyager, jfrog, nadella]) {
+    const body = article.split('<article class="article-body">')[1].split('</article>')[0];
+    assert.doesNotMatch(body, /\*/);
+    assert.doesNotMatch(body.replace(/grant@aifusionautomations\.com/gi, ''), /Grant/i);
+    assert.doesNotMatch(body, /<strong>/);
+  }
+  assert.match(cards, /2026-12-22-ippr-ai-110bn-uk-public-finances\.html/);
+  assert.match(cards, /2026-12-22-anthropic-claude-sonnet-opus-5-6\.html/);
+  assert.match(cards, /2026-12-22-openai-voyager-eim1-agent-test\.html/);
+  assert.match(cards, /2026-12-22-jfrog-fake-ai-agent-skills-infostealer\.html/);
+  assert.match(cards, /2026-12-22-nadella-permanent-tax-cyber-defence\.html/);
+  assert.match(cards, /IPPR warns AI could open up to a £110bn gap in UK public finances by 2036\/37/);
+  assert.match(cards, /Anthropic releases Claude Sonnet 5\.6 and Opus 5\.6 with 3D Build artifacts/);
+  assert.match(cards, /OpenAI rolls out gated Voyager programme for unreleased internal models after halting an experimental agent test/);
+  assert.match(cards, /JFrog uncovers more than 8,000 fake AI coding-agent skills on skills\.sh spreading a Windows infostealer/);
+  assert.match(cards, /Microsoft CEO Satya Nadella warns frontier AI could impose a \\"permanent tax\\" on cyber defence/);
+  assert.match(cards, /UK tax revenues could fall by up to £110 billion \(equivalent to 3% of GDP\) in 2036\/37/);
+  assert.match(cards, /keeping pricing unchanged/);
+  assert.match(cards, /vet every third-party skill or plugin/);
+  assert.ok(cards.indexOf('2026-12-22-ippr-ai-110bn-uk-public-finances.html') < cards.indexOf('2026-12-16-uk-plan-for-britain-trusted-ai.html'));
+  assert.ok(cards.indexOf('2026-12-16-uk-plan-for-britain-trusted-ai.html') < cards.indexOf('2026-12-15-cma-meta-whatsapp-rival-ai-agents.html'));
+  assert.doesNotMatch(cards, /2026-12-21-/);
+  assert.doesNotMatch(cards, /2026-12-18-/);
+  assert.doesNotMatch(cards, /2026-12-17-/);
+  assert.doesNotMatch(hub, /Featured brief - 16 Dec 2026/);
+  assert.match(hub, /181 archive stories/);
+  assert.match(hub, /Latest published brief: 22 Dec 2026/);
+  assert.match(hub, /AI moving faster than the guardrails: IPPR warns of a £110bn UK tax gap, Claude Sonnet and Opus 5\.6 with 3D Build, OpenAI Voyager and a halted agent test, 8,000 fake skills\.sh plugins, Nadella's permanent cyber-defence tax/);
+  assert.match(hub, /AI capabilities are moving faster than the guardrails around them, from UK tax policy and rising cyber defence costs/);
+  assert.match(hub, /22 Dec sources: LBC; Business Standard \(syndicating Bloomberg\); TechCrunch; Axios; BBC News; JFrog Security Research; Vero Security; Satya Nadella on X; CSO Online/);
+  assert.match(hub, /https:\/\/www\.aifusionautomations\.com\/book-a-call\.html/);
+  assert.match(hub, /mailto:grant@aifusionautomations\.com/);
+});
+
+test('16 Dec daily brief stays in the hub archive', () => {
   const britain = fs.readFileSync(path.join(root, 'news/2026-12-16-uk-plan-for-britain-trusted-ai.html'), 'utf8');
   const copilot = fs.readFileSync(path.join(root, 'news/2026-12-16-microsoft-copilot-80-million-weekly-users.html'), 'utf8');
   const widgets = fs.readFileSync(path.join(root, 'news/2026-12-16-claude-home-screen-widgets.html'), 'utf8');
@@ -328,11 +397,7 @@ test('16 Dec daily brief is the newest hub block and keeps pack copy', () => {
   assert.ok(cards.indexOf('2026-11-05-bcc-ai-adoption-gdp-modelling.html') < cards.indexOf('2026-10-22-gemini-small-business-hub.html'));
   assert.doesNotMatch(cards, /2026-12-14-/);
   assert.doesNotMatch(cards, /2026-12-13-/);
-  assert.doesNotMatch(hub, /Featured brief - 15 Dec 2026/);
-  assert.match(hub, /176 archive stories/);
-  assert.match(hub, /Latest published brief: 16 Dec 2026/);
-  assert.match(hub, /Knowing when AI is involved: UK's four guardrails for trusted AI, Copilot passes 80 million commercial weekly users, Claude phone widgets, Apple delays Watch listening features, Perplexity's growth/);
-  assert.match(hub, /AI is moving into the everyday tools people already use: Office, phones and watches/);
+  assert.doesNotMatch(hub, /Featured brief - 16 Dec 2026/);
   assert.match(hub, /16 Dec sources: GOV\.UK \(Prime Minister's Office\); THINK Digital Partners; Investing\.com \(citing Bloomberg\); Anthropic; TechCrunch; CNBC; The Guardian; TNW/);
   assert.match(hub, /https:\/\/www\.aifusionautomations\.com\/book-a-call\.html/);
   assert.match(hub, /mailto:grant@aifusionautomations\.com/);
